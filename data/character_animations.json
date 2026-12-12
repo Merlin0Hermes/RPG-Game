@@ -1,0 +1,578 @@
+{
+ "frame_size": [
+  64,
+  64
+ ],
+ "direction_rows": {
+  "down": 0,
+  "left": 1,
+  "right": 2,
+  "up": 3
+ },
+ "origin_px_in_frame": [
+  32,
+  46
+ ],
+ "origin_note": "feet/ground contact is ~ (32,46) in the 64x64 frame; body ~15x26 px; shadow is baked into *_with_shadow sheets",
+ "equipment_rule": "Sword_* sheets while a weapon is equipped, Unarmed_* otherwise (Unarmed has no attack; use Sword_attack only when armed, or add a punch fallback)",
+ "layers_note": "each sheet also exists as separate layers (body, head, sword_back, sword_front, swing, red, shadow) for tinting/hurt flash/equipment; with_shadow composite is the default",
+ "states": {
+  "male": {
+   "unarmed_idle": {
+    "sheet": "assets/characters/male/Unarmed_Idle_with_shadow.png",
+    "frames": 12,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_idle": {
+    "sheet": "assets/characters/male/Sword_Idle_with_shadow.png",
+    "frames": 12,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_walk": {
+    "sheet": "assets/characters/male/Unarmed_Walk_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_walk": {
+    "sheet": "assets/characters/male/Sword_Walk_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_run": {
+    "sheet": "assets/characters/male/Unarmed_Run_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_run": {
+    "sheet": "assets/characters/male/Sword_Run_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_hurt": {
+    "sheet": "assets/characters/male/Unarmed_Hurt_with_shadow.png",
+    "frames": 5,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false
+   },
+   "sword_hurt": {
+    "sheet": "assets/characters/male/Sword_Hurt_with_shadow.png",
+    "frames": 5,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false
+   },
+   "unarmed_death": {
+    "sheet": "assets/characters/male/Unarmed_Death_with_shadow.png",
+    "frames": 7,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     300
+    ],
+    "loop": false
+   },
+   "sword_death": {
+    "sheet": "assets/characters/male/Sword_Death_with_shadow.png",
+    "frames": 7,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     300
+    ],
+    "loop": false
+   },
+   "sword_attack": {
+    "sheet": "assets/characters/male/Sword_attack_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "left": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "right": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "up": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "sword_walk_attack": {
+    "sheet": "assets/characters/male/Sword_Walk_Attack_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "left": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "right": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "up": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "sword_run_attack": {
+    "sheet": "assets/characters/male/Sword_Run_Attack_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "left": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "right": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "up": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   }
+  },
+  "female": {
+   "unarmed_idle": {
+    "sheet": "assets/characters/female/Unarmed_Idle_with_shadow.png",
+    "frames": 12,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_idle": {
+    "sheet": "assets/characters/female/Sword_Idle_with_shadow.png",
+    "frames": 12,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_walk": {
+    "sheet": "assets/characters/female/Unarmed_Walk_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_walk": {
+    "sheet": "assets/characters/female/Sword_Walk_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_run": {
+    "sheet": "assets/characters/female/Unarmed_Run_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "sword_run": {
+    "sheet": "assets/characters/female/Sword_Run_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": true
+   },
+   "unarmed_hurt": {
+    "sheet": "assets/characters/female/Unarmed_Hurt_with_shadow.png",
+    "frames": 5,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false
+   },
+   "sword_hurt": {
+    "sheet": "assets/characters/female/Sword_Hurt_with_shadow.png",
+    "frames": 5,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false
+   },
+   "unarmed_death": {
+    "sheet": "assets/characters/female/Unarmed_Death_with_shadow.png",
+    "frames": 7,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     300
+    ],
+    "loop": false
+   },
+   "sword_death": {
+    "sheet": "assets/characters/female/Sword_Death_with_shadow.png",
+    "frames": 7,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     300
+    ],
+    "loop": false
+   },
+   "sword_attack": {
+    "sheet": "assets/characters/female/Sword_attack_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "left": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "right": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "up": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "sword_walk_attack": {
+    "sheet": "assets/characters/female/Sword_Walk_Attack_with_shadow.png",
+    "frames": 6,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "left": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "right": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "up": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "sword_run_attack": {
+    "sheet": "assets/characters/female/Sword_Run_Attack_with_shadow.png",
+    "frames": 8,
+    "durations_ms": [
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150,
+     150
+    ],
+    "loop": false,
+    "active_hit_frames_by_dir": {
+     "down": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "left": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "right": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "up": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   }
+  }
+ },
+ "state_machine": {
+  "input_to_state": {
+   "no_move": "idle",
+   "move": "walk",
+   "move_plus_run_key": "run (costs stamina)",
+   "attack_key_stationary": "attack (sword only)",
+   "attack_key_walking": "walk_attack",
+   "attack_key_running": "run_attack",
+   "damage": "hurt (interrupts all; 5 frames, ignore input ~0.75s)",
+   "hp_zero": "death (hold last frame, last frame lasts 300ms then freeze)"
+  },
+  "set_selection": "prefix = sword_ if weapon equipped else unarmed_. Unarmed has no attack/ walk_attack: show brief hurt-free \"punch\" via sword_attack ONLY if you decide to; recommended: block attack until a weapon is equipped.",
+  "direction": "4-way from last non-zero input (prefer dominant axis); rows down=0,left=1,right=2,up=3; diagonal input -> keep horizontal row",
+  "playback": "frames per sheet are columns of 64px; per-frame durations_ms listed; loop only idle/walk/run; others play once then return to idle (hurt/attack) or hold (death)",
+  "attack_hitbox": "enable hitbox only during active_hit_frames_by_dir frames (swing layer visible); hitbox ~ 28x24 px in facing direction from origin",
+  "speed_sync": "walk anim at 70 px/s, run at 120 px/s (6 and 8 frame loops at 150ms = 0.9s / 1.2s cycle; scale playback_speed by actual speed/nominal)",
+  "layered_option": "sheets with part suffixes (body, head, sword_back/front, swing, red) let you tint hair/skin or draw sword behind/front per direction; red layer = hurt flash overlay",
+  "climbing": "no climb animation in pack: use walk_up (Unarmed/Sword _walk row up) at playback_speed 0.5 while on a climbable_vine"
+ }
+}

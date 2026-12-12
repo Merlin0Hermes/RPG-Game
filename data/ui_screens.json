@@ -1,0 +1,101 @@
+{
+ "_note": "All art from data/ui_atlas.json. Render UI on a CanvasLayer at integer scale (3x default; 4x on large displays). Nearest filter. Reference mockups: assets/preview/ui_mockups.",
+ "hud": {
+  "layer": "always visible",
+  "anchor": "top-left offset (6,6)",
+  "composition": [
+   "hud.frame_empty",
+   "3 clipped bar regions (hp/mp/stamina) from hud.bars_filled",
+   "portrait (assets/portraits/portrait_<gender>.png) at hud.portrait_pos",
+   "name label optional under frame"
+  ],
+  "animations": "bars lerp 0.2s toward value; hp bar flashes white 0.1s on damage; low hp (<25%) pulses",
+  "hotbar": {
+   "anchor": "bottom-center",
+   "slots": 10,
+   "keys": "1-0",
+   "source": "Action_panel",
+   "use": "consumables/tools; cooldown overlay = dark tint",
+   "selected": "slot highlight via Circle_menu/ring tint"
+  }
+ },
+ "pause_menu": {
+  "open": "Esc / Start",
+  "panel": "pause_menu",
+  "buttons": [
+   "menu_resume",
+   "menu_settings",
+   "menu_inventory",
+   "menu_equipment",
+   "menu_shop",
+   "menu_craft",
+   "menu_quit"
+  ],
+  "omit": [
+   "menu_restart",
+   "menu_levels"
+  ],
+  "spacing_px": 20,
+  "first_button_pos": [
+   12,
+   16
+  ],
+  "rules": "Shop button enabled only within 48px of a merchant/POI shop else disabled (state pressed art); Quit -> confirm -> save & exit"
+ },
+ "inventory": {
+  "open": "I",
+  "panel": "inventory",
+  "slots": "panels.inventory.slots",
+  "interactions": [
+   "click select/pick-up (item follows cursor)",
+   "right-click use/equip",
+   "shift-click quick move",
+   "drag between slots",
+   "tooltip on hover (name, stats, value)"
+  ],
+  "arrows": "cycle pages",
+  "currency": "draw coin/gem counts right of icons"
+ },
+ "equipment": {
+  "open": "E",
+  "panel": "equipment",
+  "left": "7 paper-doll slots (head,offhand,chest,weapon,boots,ring,amulet) with ghost icons",
+  "right": "4x4 inventory grid view",
+  "rules": "slot type must match item.slot; equipping weapon switches player sprite set Unarmed_*<->Sword_*; stats recompute"
+ },
+ "craft": {
+  "open": "C or pause menu",
+  "panels": [
+   "craft_smithing",
+   "craft_alchemy",
+   "craft_tailoring"
+  ],
+  "tabs": "3 tab icons top-left switch station variant (active tab icon = *_active icon ids 40/41/39)",
+  "flow": "select recipe (3x5 list) -> grid fills -> CREATE (button states) -> output slot -> take into inventory; disabled CREATE if missing ingredients",
+  "right_page": "recipe name + ingredient list text"
+ },
+ "shop": {
+  "open": "interact with merchant (E)",
+  "panel": "shop",
+  "slots": "6 per page with BUY buttons",
+  "rules": "BUY disabled (pressed art) if cannot afford; sells via drag from inventory onto shop panel (sell_ratio)"
+ },
+ "settings": {
+  "open": "pause menu",
+  "panel": "settings",
+  "controls": "panels.settings.controls",
+  "rules": "sliders update live; SAVE persists; DECLINE reverts; language dropdown single option for now"
+ },
+ "character_creator": {
+  "open": "first launch only",
+  "layout": "full-screen dark/forest backdrop + pause_menu blank panel centered (scale 4x)",
+  "elements": [
+   "title label",
+   "name text field (tan field art, Settings.language_field region)",
+   "male & female idle previews with focus ring",
+   "CREATE button (create_blank/create)"
+  ],
+  "note": "after CREATE: fade to world, spawn at player_start_tile"
+ },
+ "button_states": "normal / pressed / hover / focus as listed in ui_atlas.buttons.state_order (verify order visually once; swap indices if reversed)."
+}

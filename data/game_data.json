@@ -1,0 +1,709 @@
+{
+ "stats": {
+  "hp": 100,
+  "mp": 50,
+  "stamina": 100,
+  "regen_per_s": {
+   "hp": 0.5,
+   "mp": 1.0,
+   "stamina": 12
+  },
+  "note": "HUD bars: red=hp, blue=mp, green=stamina; no levels/XP (not level based). Gear and potions are the progression."
+ },
+ "speeds_px_s": {
+  "walk": 70,
+  "run": 120,
+  "climb": 36
+ },
+ "run_stamina_cost_per_s": 15,
+ "attack_stamina_cost": 8,
+ "currencies": [
+  "coin",
+  "gem"
+ ],
+ "inventory": {
+  "grid": [
+   5,
+   4
+  ],
+  "pages": 3,
+  "stack_in_slot": true,
+  "note": "page arrows on panel cycle pages; 60 slots total"
+ },
+ "equipment_slots": [
+  "head",
+  "chest",
+  "weapon",
+  "offhand",
+  "boots",
+  "ring",
+  "amulet"
+ ],
+ "items": [
+  {
+   "id": "health_potion",
+   "name": "Health Potion",
+   "type": "consumable",
+   "icon": 78,
+   "value": 15,
+   "stack": 20,
+   "effect": {
+    "hp": 40
+   },
+   "icon_large": 66
+  },
+  {
+   "id": "mana_potion",
+   "name": "Mana Potion",
+   "type": "consumable",
+   "icon": 77,
+   "value": 18,
+   "stack": 20,
+   "effect": {
+    "mp": 30
+   },
+   "icon_large": 67
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "type": "consumable",
+   "icon": 32,
+   "value": 3,
+   "stack": 30,
+   "effect": {
+    "hp": 8,
+    "stamina": 15
+   }
+  },
+  {
+   "id": "herb",
+   "name": "Forest Herb",
+   "type": "material",
+   "icon": 31,
+   "value": 2,
+   "stack": 50,
+   "note": "forage from flowering bushes/ferns",
+   "icon_large": 70
+  },
+  {
+   "id": "empty_flask",
+   "name": "Empty Flask",
+   "type": "material",
+   "icon": 43,
+   "value": 4,
+   "stack": 20
+  },
+  {
+   "id": "wood_plank",
+   "name": "Wood Plank",
+   "type": "material",
+   "icon": 73,
+   "value": 3,
+   "stack": 50,
+   "note": "from stumps/logs (chop interaction)"
+  },
+  {
+   "id": "steel_bar",
+   "name": "Steel Bar",
+   "type": "material",
+   "icon": 75,
+   "value": 6,
+   "stack": 50
+  },
+  {
+   "id": "silver_ingot",
+   "name": "Silver Ingot",
+   "type": "material",
+   "icon": 71,
+   "value": 10,
+   "stack": 50
+  },
+  {
+   "id": "copper_ingot",
+   "name": "Copper Ingot",
+   "type": "material",
+   "icon": 72,
+   "value": 5,
+   "stack": 50
+  },
+  {
+   "id": "mithril_ingot",
+   "name": "Mithril Ingot",
+   "type": "material",
+   "icon": 74,
+   "value": 25,
+   "stack": 50
+  },
+  {
+   "id": "emerald_bar",
+   "name": "Emerald Bar",
+   "type": "material",
+   "icon": 76,
+   "value": 22,
+   "stack": 50
+  },
+  {
+   "id": "gold_ingot",
+   "name": "Gold Ingot",
+   "type": "material",
+   "icon": 65,
+   "value": 40,
+   "stack": 20,
+   "icon_large": 65
+  },
+  {
+   "id": "ore_iron",
+   "name": "Iron Ore",
+   "type": "material",
+   "icon": 54,
+   "value": 2,
+   "stack": 50
+  },
+  {
+   "id": "ore_copper",
+   "name": "Copper Ore",
+   "type": "material",
+   "icon": 55,
+   "value": 2,
+   "stack": 50
+  },
+  {
+   "id": "ore_moss",
+   "name": "Mossy Ore",
+   "type": "material",
+   "icon": 56,
+   "value": 3,
+   "stack": 50
+  },
+  {
+   "id": "ore_ruby",
+   "name": "Ruby Ore",
+   "type": "material",
+   "icon": 57,
+   "value": 5,
+   "stack": 50
+  },
+  {
+   "id": "sapphire",
+   "name": "Sapphire",
+   "type": "material",
+   "icon": 53,
+   "value": 30,
+   "stack": 20,
+   "icon_large": 69
+  },
+  {
+   "id": "emerald_shard",
+   "name": "Emerald Shard",
+   "type": "material",
+   "icon": 44,
+   "value": 12,
+   "stack": 20
+  },
+  {
+   "id": "frost_crystal",
+   "name": "Frost Crystal",
+   "type": "material",
+   "icon": 49,
+   "value": 35,
+   "stack": 10
+  },
+  {
+   "id": "iron_sword",
+   "name": "Iron Sword",
+   "type": "equipment",
+   "icon": 45,
+   "value": 60,
+   "stack": 1,
+   "slot": "weapon",
+   "stats": {
+    "attack": 8
+   },
+   "icon_large": 68,
+   "visual": "switch character sheets from Unarmed_* to Sword_*"
+  },
+  {
+   "id": "wooden_bow",
+   "name": "Hunter Bow",
+   "type": "equipment",
+   "icon": 48,
+   "value": 70,
+   "stack": 1,
+   "slot": "weapon",
+   "stats": {
+    "attack": 6
+   },
+   "note": "no bow animation in pack; treat as sword visuals or reserved"
+  },
+  {
+   "id": "steel_helmet",
+   "name": "Steel Helmet",
+   "type": "equipment",
+   "icon": 37,
+   "value": 45,
+   "stack": 1,
+   "slot": "head",
+   "stats": {
+    "defense": 3
+   },
+   "icon_large": 63
+  },
+  {
+   "id": "steel_chestplate",
+   "name": "Steel Chestplate",
+   "type": "equipment",
+   "icon": 38,
+   "value": 80,
+   "stack": 1,
+   "slot": "chest",
+   "stats": {
+    "defense": 6
+   }
+  },
+  {
+   "id": "round_shield",
+   "name": "Round Shield",
+   "type": "equipment",
+   "icon": 46,
+   "value": 50,
+   "stack": 1,
+   "slot": "offhand",
+   "stats": {
+    "defense": 4
+   },
+   "icon_large": 64
+  },
+  {
+   "id": "travel_boots",
+   "name": "Travel Boots",
+   "type": "equipment",
+   "icon": 47,
+   "value": 35,
+   "stack": 1,
+   "slot": "boots",
+   "stats": {
+    "defense": 1,
+    "speed": 6
+   }
+  },
+  {
+   "id": "silver_ring",
+   "name": "Silver Ring",
+   "type": "equipment",
+   "icon": 50,
+   "value": 55,
+   "stack": 1,
+   "slot": "ring",
+   "stats": {
+    "mp": 10
+   }
+  },
+  {
+   "id": "ruby_amulet",
+   "name": "Ruby Amulet",
+   "type": "equipment",
+   "icon": 51,
+   "value": 90,
+   "stack": 1,
+   "slot": "amulet",
+   "stats": {
+    "hp": 20
+   }
+  },
+  {
+   "id": "recipe_scroll",
+   "name": "Recipe Scroll",
+   "type": "quest",
+   "icon": 58,
+   "value": 0,
+   "stack": 10,
+   "note": "optional: unlocks a recipe"
+  },
+  {
+   "id": "old_key",
+   "name": "Old Key",
+   "type": "key",
+   "icon": 4,
+   "value": 0,
+   "stack": 1
+  },
+  {
+   "id": "coin",
+   "name": "Coin",
+   "type": "currency",
+   "icon": 52,
+   "value": 1,
+   "stack": 9999
+  },
+  {
+   "id": "gem",
+   "name": "Gem",
+   "type": "currency",
+   "icon": 53,
+   "value": 1,
+   "stack": 999
+  }
+ ],
+ "recipes": [
+  {
+   "id": "r_copper_ingot",
+   "station": "smithing",
+   "output": {
+    "item": "copper_ingot",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "ore_copper",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "r_steel_bar",
+   "station": "smithing",
+   "output": {
+    "item": "steel_bar",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "ore_iron",
+     "qty": 2
+    },
+    {
+     "item": "copper_ingot",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_iron_sword",
+   "station": "smithing",
+   "output": {
+    "item": "iron_sword",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "steel_bar",
+     "qty": 2
+    },
+    {
+     "item": "wood_plank",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_steel_helmet",
+   "station": "smithing",
+   "output": {
+    "item": "steel_helmet",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "steel_bar",
+     "qty": 3
+    }
+   ]
+  },
+  {
+   "id": "r_steel_chest",
+   "station": "smithing",
+   "output": {
+    "item": "steel_chestplate",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "steel_bar",
+     "qty": 4
+    },
+    {
+     "item": "copper_ingot",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_round_shield",
+   "station": "smithing",
+   "output": {
+    "item": "round_shield",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "steel_bar",
+     "qty": 2
+    },
+    {
+     "item": "wood_plank",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "r_silver_ring",
+   "station": "smithing",
+   "output": {
+    "item": "silver_ring",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "silver_ingot",
+     "qty": 1
+    },
+    {
+     "item": "sapphire",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_ruby_amulet",
+   "station": "smithing",
+   "output": {
+    "item": "ruby_amulet",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "gold_ingot",
+     "qty": 1
+    },
+    {
+     "item": "ore_ruby",
+     "qty": 2
+    }
+   ]
+  },
+  {
+   "id": "r_health_potion",
+   "station": "alchemy",
+   "output": {
+    "item": "health_potion",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "herb",
+     "qty": 2
+    },
+    {
+     "item": "empty_flask",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_mana_potion",
+   "station": "alchemy",
+   "output": {
+    "item": "mana_potion",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "herb",
+     "qty": 1
+    },
+    {
+     "item": "emerald_shard",
+     "qty": 1
+    },
+    {
+     "item": "empty_flask",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_flask",
+   "station": "alchemy",
+   "output": {
+    "item": "empty_flask",
+    "qty": 2
+   },
+   "ingredients": [
+    {
+     "item": "ore_moss",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_travel_boots",
+   "station": "tailoring",
+   "output": {
+    "item": "travel_boots",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "herb",
+     "qty": 4
+    },
+    {
+     "item": "wood_plank",
+     "qty": 1
+    }
+   ]
+  },
+  {
+   "id": "r_hunter_bow",
+   "station": "tailoring",
+   "output": {
+    "item": "wooden_bow",
+    "qty": 1
+   },
+   "ingredients": [
+    {
+     "item": "wood_plank",
+     "qty": 3
+    },
+    {
+     "item": "herb",
+     "qty": 2
+    }
+   ]
+  }
+ ],
+ "crafting": {
+  "stations": [
+   "smithing",
+   "alchemy",
+   "tailoring"
+  ],
+  "ui": "3x3 grid (shaped=false, any arrangement), result slot, CREATE button; clicking a recipe in the 3x5 list auto-fills grid from inventory; no craft timer",
+  "requires_station": false,
+  "note": "package UI shows a station icon per tab; open from pause menu or near any campfire/camp"
+ },
+ "shops": [
+  {
+   "id": "camp_merchant",
+   "pois": [
+    "camp_s",
+    "west",
+    "lake"
+   ],
+   "currency_primary": "coin",
+   "stock": [
+    {
+     "item": "iron_sword",
+     "price": 60
+    },
+    {
+     "item": "steel_helmet",
+     "price": 45
+    },
+    {
+     "item": "round_shield",
+     "price": 50
+    },
+    {
+     "item": "health_potion",
+     "price": 15
+    },
+    {
+     "item": "mana_potion",
+     "price": 18
+    },
+    {
+     "item": "gold_ingot",
+     "price": 40,
+     "currency": "coin"
+    }
+   ],
+   "sell_ratio": 0.5,
+   "ui": "shop panel: 3x2 item slots + BUY buttons; bottom shows player coin and gem; paging if stock > 6"
+  },
+  {
+   "id": "ranger_post",
+   "pois": [
+    "ranger_post"
+   ],
+   "stock": [
+    {
+     "item": "travel_boots",
+     "price": 35
+    },
+    {
+     "item": "wooden_bow",
+     "price": 70
+    },
+    {
+     "item": "apple",
+     "price": 3
+    },
+    {
+     "item": "silver_ring",
+     "price": 55,
+     "currency": "coin"
+    },
+    {
+     "item": "ruby_amulet",
+     "price": 18,
+     "currency": "gem"
+    }
+   ]
+  }
+ ],
+ "loot": {
+  "chests": "category chest + interactable loot_chest: 1-3 rolls from materials/consumables; open animation = chest sheet frames 0->2 (see world_animations)",
+  "forage": "bush/fern with flowers -> herb; stumps/logs -> wood_plank (3 hits)"
+ },
+ "settings": {
+  "master_volume": 0.8,
+  "music_volume": 0.6,
+  "fullscreen": false,
+  "window_mode": "windowed",
+  "language": "English",
+  "languages": [
+   "English"
+  ],
+  "persist": "user://settings.cfg",
+  "ui": "Save writes + applies, Decline reverts to last saved"
+ },
+ "character_creator": {
+  "shown": "only on first launch (no save file / character_created=false), never again",
+  "fields": [
+   "name",
+   "gender"
+  ],
+  "name": {
+   "min": 1,
+   "max": 16,
+   "allowed": "letters digits space - '",
+   "default": ""
+  },
+  "gender": [
+   "male",
+   "female"
+  ],
+  "preview": "idle animation (unarmed_idle, facing down) of both sprites side by side; clicking selects (highlight with focus button state); Create enabled when name valid + gender chosen",
+  "result": "save.character={name,gender}; choose sheet folder assets/characters/<gender>/; HUD portrait assets/portraits/portrait_<gender>.png; immutable afterwards"
+ },
+ "save_schema": {
+  "version": 1,
+  "character": {
+   "name": "",
+   "gender": "male"
+  },
+  "position_px": [
+   0,
+   0
+  ],
+  "stats": {},
+  "inventory": [],
+  "equipment": {},
+  "coins": 0,
+  "gems": 0,
+  "opened_chests": [],
+  "settings": {}
+ }
+}
